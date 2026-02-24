@@ -9,9 +9,9 @@
     "preview": "rsbuild preview"
   },
   "dependencies": {
-    "@adaptabletools/adaptable-react-aggrid": "21.0.0",
-    "ag-grid-react": "34.0.2",
-    "ag-grid-enterprise": "34.0.2",
+    "@adaptabletools/adaptable-react-aggrid": "22.0.0",
+    "ag-grid-react": "35.0.1",
+    "ag-grid-enterprise": "35.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

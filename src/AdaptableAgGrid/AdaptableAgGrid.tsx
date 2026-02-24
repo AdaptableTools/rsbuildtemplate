@@ -1,12 +1,11 @@
 import * as React from 'react';
 import { useMemo } from 'react';
 
-import { GridOptions } from 'ag-grid-enterprise';
+import { GridOptions, themeQuartz } from 'ag-grid-enterprise';
 import {
   Adaptable,
   AdaptableApi,
   AdaptableOptions,
-  AdaptableStateFunctionConfig,
 } from '@adaptabletools/adaptable-react-aggrid';
 import { columnDefs, defaultColDef } from './columnDefs';
 import { WebFramework, rowData } from './rowData';
@@ -19,7 +18,7 @@ export const AdaptableAgGrid = () => {
       defaultColDef,
       columnDefs,
       rowData,
-      theme: 'legacy',
+      theme: themeQuartz,
       sideBar: true,
       statusBar: {
         statusPanels: [
@@ -35,7 +34,6 @@ export const AdaptableAgGrid = () => {
 
       suppressMenuHide: true,
       cellSelection: true,
-      enableCharts: true,
     }),
     []
   );
@@ -44,26 +42,6 @@ export const AdaptableAgGrid = () => {
       primaryKey: 'id',
       userName: 'Test User',
       adaptableId: 'RsBuild example',
-      stateOptions: {
-        persistState: (state, adaptableStateFunctionConfig) => {
-          localStorage.setItem(
-            adaptableStateFunctionConfig.adaptableStateKey,
-            JSON.stringify(state)
-          );
-          return Promise.resolve(true);
-        },
-        loadState: (config: AdaptableStateFunctionConfig) => {
-          return new Promise((resolve) => {
-            let state = {};
-            try {
-              state = JSON.parse(localStorage.getItem(config.adaptableStateKey) as string) || {};
-            } catch (err) {
-              console.log('Error loading state', err);
-            }
-            resolve(state);
-          });
-        },
-      },
       initialState: {
         Layout: {
           CurrentLayout: 'Default',
@@ -108,7 +86,7 @@ export const AdaptableAgGrid = () => {
     >
       <div style={{ display: 'flex', flexFlow: 'column', height: '100vh' }}>
         <Adaptable.UI style={{ flex: 'none' }} />
-        <Adaptable.AgGridReact className="ag-theme-alpine" />
+        <Adaptable.AgGridReact/>
       </div>
     </Adaptable.Provider>
   );
