@@ -6,8 +6,8 @@ Demo of AdapTable React - using RsBuild
 
 The demo is built using these key packages:
 
-- [AdapTable](https://docs.adaptabletools.com/) version 21.x
-- [AG Grid](https://www.ag-grid.com) version 34.x
+- [AdapTable](https://docs.adaptabletools.com/) version 24.1
+- [AG Grid](https://www.ag-grid.com) version 36.3
 
 ## Installation
 
